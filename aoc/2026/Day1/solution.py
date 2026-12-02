@@ -24,4 +24,4 @@ def part_one_and_two(entry: List[str]) -> int:
 
 if __name__ == "__main__":
     print("Part 1 and 2 example:", part_one_and_two(example_entries))
-    print("Part 1 and 2entry:", part_one_and_two(entries))
+    print("Part 1 and 2 entry:", part_one_and_two(entries))
