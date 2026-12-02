@@ -4,6 +4,7 @@ from aoc.common.parse_entry import parse_all
 from aoc.common.utils import profile
 from collections import defaultdict
 from functools import reduce
+import operator
 
 entries, example_entries = parse_all(__file__, "entry.txt", "example.txt")
 
@@ -14,8 +15,10 @@ def part_one_and_two(entry: List[str]) -> int:
         counter[int(n)] += 1
 
     result = sorted([(i, j) for i,j in counter.items()], key=lambda x: x[1], reverse=True)
-    part_1 = reduce(lambda x,y: x*y, map(lambda x: x[0], result[0:3]), 1)
-    part_2 = reduce(lambda x,y: x*y, map(lambda x: x[0], result[-1:-4:-1]), 1)
+    # Reduce by multiplying elements together, starting with 1, and iterating on a slice of result, 
+    # while getting the first element on the tuple for each element of the slice
+    part_1 = reduce(operator.mul, map(operator.itemgetter(0), result[0:3]), 1)
+    part_2 = reduce(operator.mul, map(operator.itemgetter(0), result[-1:-4:-1]), 1)
     return (part_1, part_2)
 
 
