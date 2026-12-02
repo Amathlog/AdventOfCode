@@ -82,11 +82,15 @@ def solve(entry: List[str]) -> int:
 
     part_1 = tiles_with_area[0][2]
 
+    # Looking at the entry, we have a big cut in the middle of the shape, which means the area
+    # needs to be in the top part or the bottom part. So each rectangle that are not in the same
+    # part can be discarded.
+
     for t1, t2, area in tiles_with_area:
         if is_rect_inside_polygon(polygon, t1, t2):
             break
 
-    part_2 = (t1, t2, area)
+    part_2 = area
     
     return part_1, part_2
 

@@ -4,7 +4,6 @@ import os
 
 template = R"""
 #include <common/test_case.h>
-#include <gtest/gtest.h>
 
 #include <parser.h>
 #include <path_utils.h>
@@ -36,46 +35,49 @@ bool Solution::SolvePartTwo(const AOCResult& result, bool verbose)
 }
 }
 
-TEST(Year{0}, Day{1}_Example)
+TEST_CASE("{0}_Day{1}", "[{0}]")
 {
-    std::string entry = AOCCommon::ParseFile(AOCCommon::GetRootPath() / "solutions" / "{0}" / "Day{1}" / "example.txt");
-    AOCResult result(std::move(entry), "", "");
-
-    Year{0}::Day{1}::Solution solution;
-    if (s_verbose)
+    SECTION("Example")
     {
-        std::cout << "Part 1:" << std::endl;
+        std::string entry = AOCCommon::ParseFile(AOCCommon::GetRootPath() / "solutions" / "{0}" / "Day{1}" / "example.txt");
+        AOCResult result(std::move(entry), "", "");
+
+        Year{0}::Day{1}::Solution solution;
+        if (s_verbose)
+        {
+            std::cout << "Part 1:" << std::endl;
+        }
+
+        //REQUIRE(solution.SolvePartOne(result, s_verbose));
+
+        if (s_verbose)
+        {
+            std::cout << "Part 2:" << std::endl;
+        }
+
+        //REQUIRE(solution.SolvePartTwo(result, s_verbose));
     }
 
-    //ASSERT_TRUE(solution.SolvePartOne(result, s_verbose));
-
-    if (s_verbose)
+    SECTION("Entry")
     {
-        std::cout << "Part 2:" << std::endl;
+        std::string entry = AOCCommon::ParseFile(AOCCommon::GetRootPath() / "solutions" / "{0}" / "Day{1}" / "entry.txt");
+        AOCResult result(std::move(entry), "", "");
+
+        Year{0}::Day{1}::Solution solution;
+        if (s_verbose)
+        {
+            std::cout << "Part 1:" << std::endl;
+        }
+
+        //REQUIRE(solution.SolvePartOne(result, s_verbose));
+
+        if (s_verbose)
+        {
+            std::cout << "Part 2:" << std::endl;
+        }
+
+        //REQUIRE(solution.SolvePartTwo(result, s_verbose));
     }
-
-    //ASSERT_TRUE(solution.SolvePartTwo(result, s_verbose));
-}
-
-TEST(Year{0}, Day{1}_Entry)
-{
-    std::string entry = AOCCommon::ParseFile(AOCCommon::GetRootPath() / "solutions" / "{0}" / "Day{1}" / "entry.txt");
-    AOCResult result(std::move(entry), "", "");
-
-    Year{0}::Day{1}::Solution solution;
-    if (s_verbose)
-    {
-        std::cout << "Part 1:" << std::endl;
-    }
-
-    //ASSERT_TRUE(solution.SolvePartOne(result, s_verbose));
-
-    if (s_verbose)
-    {
-        std::cout << "Part 2:" << std::endl;
-    }
-
-    //ASSERT_TRUE(solution.SolvePartTwo(result, s_verbose));
 }
 """
 

@@ -10,17 +10,43 @@ namespace AOCCommon
 template <typename T>
 concept Numerical = std::is_arithmetic_v<T>;
 
-template <Numerical T = int32_t>
+template <int N>
+concept ValidDim = N >= 2 && N <= 3;
+
+template <Numerical T = int32_t, int N = 2>
+requires(ValidDim<N>)
 struct Point
 {
-    T x{};
-    T y{};
+    T values[N];
 
     Point() = default;
-    Point(T _x, T _y)
-        : x(_x)
-        , y(_y)
+
+    template <typename... Args>
+    requires(std::is_convertible_v<Args, T> && ...)
+    Point(Args&&... items)
     {
+        constexpr auto nb_items = sizeof...(Args);
+        auto unpack_items = std::make_tuple(std::forward<Args>(items)...);
+        static_assert(nb_items <= N);
+
+        for (int i = 0; i < N; ++i)
+        {
+            if constexpr (i < nb_items)
+            {
+            }
+            values[i++] =
+        }
+
+        if constexpr (sizeof...(Args) == 1)
+        {
+            Args&& v = for (int i = 0; i < N; ++i) { values[i] = Items; }
+        }
+        else
+        {
+
+            int i = 0;
+            ([&]() { values[i++] = std::forward<Args>(Items); }(), ...);
+        }
     }
 
     Point(const Point&) = default;
