@@ -41,6 +41,7 @@ def generate_all_valid_sizes(grid: Grid, preprocessed_grid: PreprocessedGrid) ->
 
                 yield (top_left, size)
 
+
 def verify_all_squares_no_rotation(grid, preprocessed_grid) -> int:
     count = 0
     for top_left, size in generate_all_valid_sizes(grid, preprocessed_grid):
@@ -74,7 +75,7 @@ def verify_all_squares_with_rotation(grid: Grid, preprocessed_grid: Preprocessed
                     tentative_bot_left = Point(y_2 - y + x, x - x_2 + y)
 
                     if grid.is_valid(tentative_bot_right) and grid.is_valid(tentative_bot_left) and is_square(grid, tentative_bot_left, tentative_bot_right):
-                            count += 1
+                        count += 1
 
     return count
 
@@ -89,6 +90,7 @@ def part_one(entry: List[str]) -> int:
     grid = Grid(entry)
     preprocessed_grid = preprocess(grid)
     return verify_all_squares_no_rotation(grid, preprocessed_grid)
+
 
 @profile
 def part_two(entry: List[str]) -> int:
